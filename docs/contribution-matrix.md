@@ -11,7 +11,7 @@ The detailed, dated record is in CONTRIBUTIONS.md and in the commit, pull reques
 | Dylan (Ella) Morgan | SxyIronGolem | Q8 decision; Functionality 2 forms and payment scenarios; Sprint 3 payment form; T2 and F2-a to F2-f against the services; LESP rows L1, L2 and P2 | |
 | Bruno Pedro | brunopedro2910 | Test plan outline; process variable contract and test data; Sprint 2 job worker with unit tests | |
 
-[GROUP: agree the shares on the call and write them in the last column (they must add up to 100%), then delete this bracket. Add anything Bruno does in Sprint 3 to his row first.]
+[GROUP: agree the shares in the group chat and write them in the last column (they must add up to 100%), then delete this bracket. Add anything Bruno does in Sprint 3 to his row first.]
 
 ## Signatures
 
