@@ -37,9 +37,9 @@ Major functionalities:
 - Sprint 2 plan and review: [`docs/sprint-2-plan.md`](docs/sprint-2-plan.md)
 - Payment scenarios and commission examples: [`docs/payment-scenarios.md`](docs/payment-scenarios.md)
 
-![Functionality 1](models/operational/m7-place-multivendor-order.png)
+![Functionality 1](models/operational/m7-place-multivendor-order.svg)
 
-![Functionality 2](models/operational/m8-process-payment-commission.png)
+![Functionality 2](models/operational/m8-process-payment-commission.svg)
 
 ## Sprint 1 deliverables
 - Strategic BPMN: [`models/strategic/strategic-bpmn-v1.bpmn`](models/strategic/strategic-bpmn-v1.bpmn) ([SVG](models/strategic/strategic-bpmn-v1.svg))
@@ -67,7 +67,7 @@ Major functionalities:
 ## Validation notes
 The strategic BPMN is deliberately non-executable. Camunda's Implement-mode checks flag its pools as non-executable and the collapsed sub-processes as lacking start and end events, which is expected at the strategic level.
 
-Both operational models pass the Camunda 8.10 checks with no errors. The only notice left is Test mode's warning that it cannot fast-forward timers.
+Both operational models pass the Camunda 8.9 checks with no errors. The only notice left is Test mode's warning that it cannot fast-forward timers.
 
 ## Working agreement
 Everyone commits under their own account. Work on a branch and open a pull request. Commit messages name the task. Every pull request is reviewed by someone other than its author.
