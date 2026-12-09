@@ -39,3 +39,10 @@ export function inventoryMessages(basketItems = []) {
 export function producerNotificationMessage(producerPart = {}, orderId = '') {
   return `notify-producer: tell ${producerPart.producerName ?? 'producer'} about order ${orderId}`
 }
+
+export function customerNotificationMessage(notificationType = '', orderId = '') {
+  if (notificationType === 'ORDER_REFUNDED') {
+    return `notify-customer: order ${orderId} refunded because stock ran out`
+  }
+  return `notify-customer: order ${orderId} confirmed`
+}

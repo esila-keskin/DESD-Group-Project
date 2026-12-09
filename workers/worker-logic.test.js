@@ -4,6 +4,7 @@ import test from 'node:test'
 
 import {
   checkStock,
+  customerNotificationMessage,
   inventoryMessages,
   paymentResult,
   producerNotificationMessage,
@@ -64,5 +65,16 @@ test('inventory and notification workers produce the expected messages', () => {
   assert.equal(
     producerNotificationMessage({ producerName: 'Hillside Farm' }, 'ORD-1001'),
     'notify-producer: tell Hillside Farm about order ORD-1001',
+  )
+})
+
+test('notify-customer message depends on the notification type', () => {
+  assert.equal(
+    customerNotificationMessage('ORDER_CONFIRMED', 'ORD-1'),
+    'notify-customer: order ORD-1 confirmed',
+  )
+  assert.equal(
+    customerNotificationMessage('ORDER_REFUNDED', 'ORD-1'),
+    'notify-customer: order ORD-1 refunded because stock ran out',
   )
 })

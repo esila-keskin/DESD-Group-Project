@@ -1,0 +1,28 @@
+{
+  "basketItems": [
+    {
+      "productId": "P1",
+      "productName": "Free-range eggs (6)",
+      "producerId": "PR1",
+      "producerName": "Hillside Farm",
+      "quantity": 1,
+      "unitPricePence": 320
+    },
+    {
+      "productId": "P2",
+      "productName": "Sourdough loaf",
+      "producerId": "PR2",
+      "producerName": "Old Mill Bakery",
+      "quantity": 1,
+      "unitPricePence": 450
+    },
+    {
+      "productId": "P4",
+      "productName": "Whole milk (1 litre)",
+      "producerId": "PR3",
+      "producerName": "Avon Valley Dairy",
+      "quantity": 2,
+      "unitPricePence": 95
+    }
+  ]
+}

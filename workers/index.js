@@ -4,10 +4,16 @@ import { Camunda8 } from '@camunda8/sdk'
 
 import {
   checkStock,
+  customerNotificationMessage,
   inventoryMessages,
   paymentResult,
   producerNotificationMessage,
 } from './worker-logic.js'
+
+// The UWE cluster is shared by the whole module, and a worker takes any job of
+// its type whichever group's process created it. Every job type is prefixed so
+// that our jobs only go to our worker.
+const JOB_PREFIX = 'g51-'
 
 const stock = JSON.parse(
   readFileSync(new URL('../test-data/stock.json', import.meta.url), 'utf8'),
@@ -16,7 +22,7 @@ const stock = JSON.parse(
 const zeebe = new Camunda8().getZeebeGrpcApiClient()
 
 zeebe.createWorker({
-  taskType: 'check-stock',
+  taskType: `${JOB_PREFIX}check-stock`,
   taskHandler: (job) => {
     const result = checkStock(job.variables.basketItems, stock)
     console.log(`check-stock: ${result.shortItems.length} short item(s)`)
@@ -25,7 +31,7 @@ zeebe.createWorker({
 })
 
 zeebe.createWorker({
-  taskType: 'take-payment',
+  taskType: `${JOB_PREFIX}take-payment`,
   taskHandler: (job) => {
     const result = paymentResult(job.variables.paymentScenario)
     console.log(
@@ -44,7 +50,7 @@ zeebe.createWorker({
 })
 
 zeebe.createWorker({
-  taskType: 'update-inventory',
+  taskType: `${JOB_PREFIX}update-inventory`,
   taskHandler: (job) => {
     for (const message of inventoryMessages(job.variables.basketItems)) {
       console.log(message)
@@ -54,7 +60,7 @@ zeebe.createWorker({
 })
 
 zeebe.createWorker({
-  taskType: 'notify-producer',
+  taskType: `${JOB_PREFIX}notify-producer`,
   taskHandler: (job) => {
     console.log(
       producerNotificationMessage(
@@ -66,6 +72,29 @@ zeebe.createWorker({
   },
 })
 
+zeebe.createWorker({
+  taskType: `${JOB_PREFIX}refund-payment`,
+  taskHandler: (job) => {
+    console.log(
+      `refund-payment: refund ${job.variables.orderTotalPence} pence for order ${job.variables.orderId}`,
+    )
+    return job.complete({ refundStatus: 'REFUNDED' })
+  },
+})
+
+zeebe.createWorker({
+  taskType: `${JOB_PREFIX}notify-customer`,
+  taskHandler: (job) => {
+    console.log(
+      customerNotificationMessage(
+        job.variables.notificationType,
+        job.variables.orderId,
+      ),
+    )
+    return job.complete()
+  },
+})
+
 console.log(
-  'Workers started: check-stock, take-payment, update-inventory, notify-producer',
+  `Workers started: ${['check-stock', 'take-payment', 'update-inventory', 'notify-producer', 'refund-payment', 'notify-customer'].map((t) => JOB_PREFIX + t).join(', ')}`,
 )

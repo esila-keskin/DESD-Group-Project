@@ -65,3 +65,30 @@ T1, T2, T3 and T5 are saved as Test mode cases, covering 81% of M7's elements (M
 ## Versions
 
 Saved versions in Web Modeler: "M7 drawn, not yet executable", "M7 executable v1", "M7 executable v1, tested"; "M8 drawn, not yet executable", "M8 executable v1", "M8 executable v2, all tests pass" (versions-m7.png, versions-m8.png).
+
+# Test results: Sprint 3
+
+## Setup
+
+- Same cluster and Test mode as Sprint 2. Models checked against Camunda 8.9.
+- New in Sprint 3: decision table `producer-fulfilment-options`, the fulfilment choice check in M7, and the refund path in M8.
+- Job types now start with `g51-`, because the cluster is shared by the whole module.
+- Screenshots are in docs/test-evidence/ and start with `S3-`.
+
+### Functionality 1 (M7)
+
+| ID | Scenario | Input | Expected | Actual | Result | Run by | Evidence |
+|---|---|---|---|---|---|---|---|
+| T1 | Two producers, both delivery, paid | ORD-3001, basket-two-producers.json | Order placed; earliest dates 2026-12-10 and 2026-12-09; orderTotalPence 1090; commissionTotalPence 55; orderStatus CONFIRMED; invalidChoices [] | As expected | Pass | Esila Keskin | S3-T1-path.png, S3-T1-variables.png, S3-T1-producerParts.png, S3-T1-worker.png |
+| T6 | Choice not offered, then corrected | ORD-3006, basket-two-producers.json; Old Mill Bakery set to collection first | Form shown again with "Old Mill Bakery does not offer collection"; after changing to delivery, Order placed; invalidChoices [] | As expected | Pass | Esila Keskin | S3-T6-message.png, S3-T6-path.png, S3-T6-history.png |
+| T7 | Three producers, one offers collection only | ORD-3007, basket-three-producers.json | Avon Valley Dairy offered collection only from 2026-12-09; orderTotalPence 960; commissionTotalPence 49 (16 + 23 + 10); Order placed | As expected | Pass | Esila Keskin | S3-T7-form.png, S3-T7-path.png, S3-T7-variables.png |
+
+### Functionality 2 (M8) with the payment simulator
+
+| ID | Scenario | Input | Expected | Actual | Result | Run by | Evidence |
+|---|---|---|---|---|---|---|---|
+
+### Failure and recovery tests
+
+| ID | Scenario | Input | Expected | Actual | Result | Run by | Evidence |
+|---|---|---|---|---|---|---|---|
