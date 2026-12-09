@@ -65,3 +65,48 @@ T1, T2, T3 and T5 are saved as Test mode cases, covering 81% of M7's elements (M
 ## Versions
 
 Saved versions in Web Modeler: "M7 drawn, not yet executable", "M7 executable v1", "M7 executable v1, tested"; "M8 drawn, not yet executable", "M8 executable v1", "M8 executable v2, all tests pass" (versions-m7.png, versions-m8.png).
+
+# Test results: Sprint 3
+
+## Setup
+
+- Same cluster and Test mode as Sprint 2. Models checked against Camunda 8.9.
+- New in Sprint 3: decision table `producer-fulfilment-options`, the fulfilment choice check in M7, and the refund path in M8.
+- Job types now start with `g51-`, because the cluster is shared by the whole module.
+- Screenshots are in docs/test-evidence/ and start with `S3-`.
+
+### Functionality 1 (M7)
+
+| ID | Scenario | Input | Expected | Actual | Result | Run by | Evidence |
+|---|---|---|---|---|---|---|---|
+| T1 | Two producers, both delivery, paid | ORD-3001, basket-two-producers.json | Order placed; earliest dates 2026-12-10 and 2026-12-09; orderTotalPence 1090; commissionTotalPence 55; orderStatus CONFIRMED; invalidChoices [] | As expected | Pass | Esila Keskin | S3-T1-path.png, S3-T1-variables.png, S3-T1-producerParts.png, S3-T1-worker.png |
+| T2 | Short stock, customer amends | ORD-3002, basket-short-stock.json (4 egg boxes, 3 in stock) | Stock check short on eggs; quantity changed to 3; second check passes; Order placed; orderTotalPence 1410 (960 + 450); commissionTotalPence 71 (48 + 23); orderStatus CONFIRMED | As expected | Pass | Ella Morgan | S3-T2-path.png, S3-T2-variables.png, S3-T2-amend.png |
+| T5 | One producer, two items | ORD-3005, basket-one-producer.json | One producer part (Hillside Farm, 1290); delivery from 2026-12-12 and collection from 2026-12-11 shown; Order placed; orderTotalPence 1290; commissionTotalPence 65 (64.5 rounded half up); orderStatus CONFIRMED; paymentAttempts 1 | As expected | Pass | Mahtab Bin Lokman | S3-T5-form.png, S3-T5-payment.png, S3-T5-path.png, S3-T5-variables.png, S3-T5-variables-2.png, S3-T5-test-case.png |
+| T6 | Choice not offered, then corrected | ORD-3006, basket-two-producers.json; Old Mill Bakery set to collection first | Form shown again with "Old Mill Bakery does not offer collection"; after changing to delivery, Order placed; invalidChoices [] | As expected | Pass | Esila Keskin | S3-T6-message.png, S3-T6-path.png, S3-T6-history.png |
+| T7 | Three producers, one offers collection only | ORD-3007, basket-three-producers.json | Avon Valley Dairy offered collection only from 2026-12-09; orderTotalPence 960; commissionTotalPence 49 (16 + 23 + 10); Order placed | As expected | Pass | Esila Keskin | S3-T7-form.png, S3-T7-path.png, S3-T7-variables.png |
+| T8 | Producer with no row in the decision table | ORD-3080; Hillside Farm (PR1) 2 eggs, Chew Valley Apiary (PR9) 1 honey; Hillside delivery, Chew Valley collection; card 4242424242424242 | Chew Valley offered collection only from 2026-12-11 (default rule); Order placed; orderTotalPence 1290; commissionTotalPence 65 (32 + 33); orderStatus CONFIRMED; PR9 told "Collection from 2026-12-11" | As expected | Pass | Esila Keskin | S3-T8-form.png, S3-T8-path.png, S3-T8-variables.png, S3-T8-notifications.png |
+| T1-S | T1 end to end with the three services, first card declined | ORD-3011, basket-two-producers.json; card ending 1234 declined, then 4242424242424242 | PAY-0001 DECLINED, PAY-0002 APPROVED, only last 4 digits stored; stock taken off once; PR1 and PR2 each told only their own part (£6.40, £4.50); customer told £10.90 | As expected | Pass | Esila Keskin | S3-T1-payments.png, S3-T1-notifications.png, S3-worker-log.png |
+
+### Functionality 2 (M8) with the payment simulator
+
+| ID | Scenario | Input | Expected | Actual | Result | Run by | Evidence |
+|---|---|---|---|---|---|---|---|
+| F2-a | Order confirmed after 1 attempt | ORD-3211, Test Customer, test.customer@example.com, basket-two-producers.json, 4242 4242 4242 4242| Order paid; paymentAttempts 1; orderStatus CONFIRMED;| As expected | Pass | Ella Morgan | S3-F2a-path.png, S3-F2a-variables.png |
+| F2-b | Order confirmed after 2 attempts | ORD-3202, Test Customer, test.customer@example.com, basket-two-producers.json, 4000 0000 0000 0002, 4242 4242 4242 4242 | Order paid; paymentAttempts 2; orderStatus CONFIRMED; | As expected | Pass | Ella Morgan | S3-F2b-path.png, S3-F2b-variables.png |
+| F2-c | Order unpaid after 3 attempts | ORD-3203, Test Customer, test.customer@example.com, basket-two-producers.json, 4000 0000 0000 0002 | Order unpaid; paymentAttempts 3; orderStatus UNPAID; | As expected | Pass | Ella Morgan | S3-F2c-path.png, S3-F2c-variables.png |
+| F2-d | Order unpaid after 1 attempt | ORD-3204, Test Customer, test.customer@example.com, basket-two-producers.json, 4000 0000 0000 0002 | Order unpaid; paymentAttempts 1; orderStatus UNPAID; | As expected | Pass | Ella Morgan | S3-F2d-path.png, S3-F2d-variables.png |
+| F2-e | Order unpaid, payment unavailable | ORD-3217, Test Customer, test.customer@example.com, basket-two-producers.json with 4 egg boxes (total 1730), 4000 0000 0000 0119, retryDelay PT1S | Two automatic retries with the same card; Not paid: service unavailable; paymentAttempts 3; orderStatus UNPAID; testCardNumber null at the end | As expected | Pass | Ella Morgan | S3-F2e-path.png, S3-F2e-variables.png |
+| F2-f | Order refunded, low stock | ORD-3216, Test Customer, test.customer@example.com, basket-two-producers.json with 4 egg boxes (3 in stock, total 1730), 4242 4242 4242 4242 | Payment approved; deduction refused, STOCK_CONFLICT; Refund payment, customer told; Not placed: refunded; paymentAttempts 1; orderStatus REFUNDED; paymentStatus APPROVED | As expected | Pass | Ella Morgan | S3-F2f-path.png, S3-F2f-variables.png |
+
+### Failure and recovery tests
+
+| ID | Scenario | Input | Expected | Actual | Result | Run by | Evidence |
+|---|---|---|---|---|---|---|---|
+| C1 | Found during testing: two orders for the last egg boxes at the same time | ORD-3008 (T8 basket) passed the stock check with 3 egg boxes in stock; while its forms were open, ORD-3202 (F2-b) was paid at 14:46 and took 2; ORD-3008 was paid at 14:55 | Deduction refused with 409, BPMN error STOCK_CONFLICT, payment PAY-0011 refunded (REF-0002, 1290 pence), customer told, Order not placed (refunded) | As expected. Nothing was set up for this; it happened because stock is not reserved (D21) and shows the refund path (D25) working | Pass | Esila Keskin | S3-race-refund-path.png, S3-race-refund-variables.png |
+
+### Accessibility check
+
+| ID | Form | What was checked | Result | Run by | Evidence |
+|---|---|---|---|---|---|
+| A1 | f1-confirm-order | Keyboard only: every radio button and the confirm box reachable with Tab, top to bottom order, the message at the top readable and says what to change, every choice labelled | Pass: everything reached with Tab in top to bottom order, every choice labelled, the message names Old Mill Bakery and collection | Mahtab Bin Lokman | S3-A11y-confirm-form.png |
+| A2 | f2-enter-payment | Keyboard only: both fields reachable with Tab; typing 1234 shows "Enter the 16 digits without spaces" | Pass: both fields reached with Tab; 1234 shows "Enter the 16 digits without spaces" and "Field must have minimum length of 16"; empty name shows "Field is required" | Mahtab Bin Lokman | S3-A11y-payment-form.png |
