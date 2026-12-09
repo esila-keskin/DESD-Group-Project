@@ -68,7 +68,7 @@
             "processDefinitionId": "place-multivendor-order"
           },
           "variables": {
-            "ordertota": 1290
+            "orderTotalPence": 1290
           }
         },
         {
@@ -822,6 +822,16 @@
           "variables": {
             "invalidChoices": []
           }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "place-multivendor-order"
+          },
+          "elementSelector": {
+            "elementId": "Event_1g1yqnp"
+          },
+          "state": "IS_COMPLETED"
         }
       ],
       "metadata": {
