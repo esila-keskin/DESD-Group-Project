@@ -26,7 +26,8 @@ export function createJsonServer(handle) {
       }
     }
     result ??= { status: 404, body: { error: 'Not found' } }
-    res.writeHead(result.status, { 'content-type': 'application/json' })
+    // charset is stated so clients such as Windows PowerShell 5.1 show £ correctly
+    res.writeHead(result.status, { 'content-type': 'application/json; charset=utf-8' })
     res.end(JSON.stringify(result.body))
   })
 }
