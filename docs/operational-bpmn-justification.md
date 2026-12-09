@@ -1,6 +1,6 @@
 # Operational BPMN models: justification
 
-Group 51, Bristol Regional Food Network (Use Case 2). Sprint 2.
+Group 51, Bristol Regional Food Network (Use Case 2). Sections 1 to 9: Sprint 2. Section 10: Sprint 3.
 
 | Model | Process ID | File |
 |---|---|---|
@@ -154,3 +154,43 @@ Card details never go back to M7.
 - Every producer offers both delivery and collection; each producer's own options (D18) are not stored yet.
 - `earliestDate` is always today plus two days.
 - In Web Modeler Test mode, the payment form inside the called M8 instance is completed in Tasklist.
+
+## 10. Sprint 3
+
+Sprint 3 kept both models and changed them in three places: producers' own fulfilment options in M7, a refund path in M8, and real services behind every automated call. The reasons are recorded as D21 to D31 in docs/decisions-and-assumptions.md.
+
+### 10.1 How the Sprint 2 limits were closed
+
+| Limit in section 9 | What changed | Test |
+|---|---|---|
+| `update-inventory` and `notify-producer` wrote log lines only; stock came from a fixed file | Three local services: stock (4001), simulated payment provider (4002) and a notification outbox (4003). Update inventory now takes the stock off, and Notify producer writes a message each producer can read (D23) | T1-S, F2-a |
+| Every producer offered both delivery and collection | M7 looks the options up in a decision table (D28) and checks the customer's choices against them (D29) | T6, T7, T8 |
+| `earliestDate` was always today plus two days | Each producer's notice days come from the decision table, so the dates differ per producer and per method | T1, T7, T8 |
+| The payment form chose the outcome (`paymentScenario`) | The card number decides the result in the simulated provider, as a payment sandbox does (D24) | F2-a to F2-e |
+| The Test mode replay cannot complete the payment form inside the called M8 | Still true. M8 is tested on its own, and the M7 paths through M8 were run by hand (section 10.5) | |
+
+### 10.2 M7: Place multi-vendor order
+
+- **Look up producer fulfilment options** is a multi-instance business rule task that calls the decision table `producer-fulfilment-options` once per producer part and collects the answers in `optionsList`. The table has hit policy Unique: one row per producer, and a last row for any producer not in the table, which gives collection only with 2 days' notice. A producer who has not set their options can still be ordered from, but is not promised a delivery they never agreed to (D28, test T8).
+- **Add delivery and collection dates** works out the earliest date for each method from the notice days, so the confirm form shows each producer's own options and dates (FR8, FR9).
+- **Check fulfilment choices** and the gateway **Choices allowed?** run after the customer confirms. If a producer does not offer the chosen method, the order goes back to the same form, which shows which producer and why. The check is in the process because the form cannot hide a radio option for one producer only, and sending the customer back keeps the order instead of failing it (D29, test T6).
+- **Order status?** after the call activity reads the `orderStatus` that M8 returns and sends the order to one of three end events: Order placed, Order not placed (unpaid) or Order not placed (refunded). Each outcome now has its own end event, so the history shows how each order ended.
+
+### 10.3 M8: Process payment and commission
+
+- **Stock ran out**, an error boundary event on Update inventory, catches `STOCK_CONFLICT`. Stock is checked at checkout but only taken off after payment, and nothing is reserved in between (D21). If another order took the last items in that gap, the payment is reversed by **Refund payment**, the customer is told by **Tell customer about refund**, and the process ends at **Not placed: refunded** (D25). The message flows Refund request and Refund result show the second exchange with the payment provider. This path happened by itself during testing (C1 and C2).
+- **Send order confirmation** tells the customer the order is paid and placed, after each producer has been told their part.
+- The card number is kept for the automatic retry after Payment service unavailable, and cleared at the end event Not paid: service unavailable. In Sprint 2 the boundary event cleared it, so the retry had no card to send (D20).
+- Every job type starts with `g51-`, because the module cluster is shared and a worker takes any job of its type (D30).
+
+### 10.4 Services and worker
+
+The worker (workers/) is the only thing that calls the services; the models never call them directly. Every call that changes data carries the order ID and is safe to repeat, because Camunda gives a job to the worker again if it stops before completing it (D27). A business outcome, such as stock gone or the payment service not answering, becomes a BPMN error that the model handles. A technical fault fails the job, so Camunda retries it and raises an incident after the last retry (D26). The endpoints are listed in services/README.md, and each service and the worker have unit tests (`npm test`).
+
+### 10.5 Limits at the end of Sprint 3
+
+- Stock is still not reserved while the customer decides. This was a deliberate choice (Q7, D21), and the refund path covers the case where it matters.
+- The services keep their state in JSON files on the laptop that runs them, so only one member can test at a time (D31), and "Run all test cases" replays every case against the same stock (C2).
+- The notification outbox stores messages; nothing is emailed.
+- Notice days are calendar days. Weekends and bank holidays are not taken into account.
+- The Test mode replay still cannot complete the payment form inside the called M8, so the M7 cases that pay are run by hand, with screenshots in docs/test-evidence/.

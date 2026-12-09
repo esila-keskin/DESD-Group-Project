@@ -34,7 +34,7 @@ The plan of 28 November gave each service to a different member, with pull reque
 | S3-4 | Decision table `producer-fulfilment-options` and its use in M7 (D17, D18) | Esila Keskin | Esila Keskin | Done | models/operational/producer-fulfilment-options.dmn, T7, T8 |
 | S3-5 | M8: stock runs out after payment, refund and customer notice | Esila Keskin | Esila Keskin | Done | M8 model, F2-f, C1 |
 | S3-6 | Payment form without `paymentScenario`, test card list and 16-digit check | Dylan (Ella) Morgan | Dylan (Ella) Morgan | Done | camunda/forms/f2-enter-payment.form, S3-F2-form-validation.png |
-| S3-7 | Test run of every path against the services, evidence and docs/test-results.md | Esila Keskin, Bruno Pedro | Esila Keskin (T1, T1-S, T6, T7, T8, C1), Dylan (Ella) Morgan (T2, F2-a to F2-f), Mahtab Bin Lokman (T5), Bruno Pedro (T3, F3) | In progress | docs/test-results.md |
+| S3-7 | Test run of every path against the services, evidence and docs/test-results.md | Esila Keskin, Bruno Pedro | Esila Keskin (T1, T1-S, T6, T7, T8, C1, C2), Dylan (Ella) Morgan (T2, F2-a to F2-f), Mahtab Bin Lokman (T5, A1, A2) | In progress | docs/test-results.md |
 | S3-8 | Traceability matrix v3, from stakeholder goal down to model element, code and test ID | Esila Keskin | | In progress | docs/traceability-matrix.md |
 | S3-9 | LESP v2 tied to what was built | Dylan (Ella) Morgan (data and payment), Mahtab Bin Lokman (producers and customers) | Dylan (Ella) Morgan (L1, L2, P2) | In progress | docs/lesp-considerations.md |
 | S3-10 | docs/task2-integration.md: how the Task 2 web app starts and drives the processes | Mahtab Bin Lokman | | In progress | docs/task2-integration.md |
@@ -82,9 +82,9 @@ Rules every service follows:
 | 28 November | Plan written, items assigned |
 | 30 November | Job types prefixed `g51-` |
 | 2 December | Service pull requests due (none opened) |
-| 8 December | Work split again; models and test results skeleton pushed |
-| 9 December | Services and worker pushed, full test run, walkthrough call at 20:00, contribution matrix signed |
-| 10 December, 11:30 | Last commit. Submission point 14:00 |
+| 8 December | Work split again |
+| 9 December | Models, services and worker pushed, full test run, walkthrough call at 20:00 |
+| 10 December | Contribution matrix signed. Last commit by 11:30. Submission point 14:00 |
 
 ## Risks
 
