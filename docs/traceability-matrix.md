@@ -80,20 +80,20 @@ Softgoals from the case study that the i* SR model will develop: ease of use for
 
 | LESP item | Model element it affects |
 |---|---|
-| L1 personal data in orders | Basket and checkout details; Order confirmation; Place multi-vendor order |
+| L1 personal data in orders | Basket and checkout details; Order confirmation; Place multi-vendor order; Notify producer (each producer gets only its own part) |
 | L2 payment data and regulation | Payment request; Payment result; Process payment and commission; Payment Provider |
 | L3 holding money for producers | Settle producer payments weekly; Settlement statement |
 | L4 allergen and best-before information | Manage product listings and inventory; Listing and stock updates |
 | L5 organic claims | Certification check request; Certification result; Certification Service |
 | L6 traceability and recall | Handle quality and safety concerns and its four messages |
-| L7 online selling to consumers | Place multi-vendor order; Order confirmation |
+| L7 online selling to consumers | Place multi-vendor order; Order confirmation; Look up producer fulfilment options; Check fulfilment choices; f1-confirm-order message |
 | L8 marketing messages | Publish surplus offers and community content |
-| E1 fair treatment of small producers | Browse and search catalogue; Process payment and commission |
+| E1 fair treatment of small producers | Browse and search catalogue; Process payment and commission; decision table producer-fulfilment-options |
 | E2 accuracy of food-miles claims | Report food miles |
 | E3 vulnerable customers | Safety notification; Handle quality and safety concerns |
 | E4 trust in money calculations | Settle producer payments weekly; Process payment and commission |
 | E5 safe food-waste discounts | Publish surplus offers and community content |
-| S1 accessibility | Camunda Forms (Sprint 2); Basket and checkout details; Order confirmation |
+| S1 accessibility | Camunda Forms, keyboard check in Sprint 3 (tests A1 and A2); Basket and checkout details; Order confirmation |
 | S2 producers with limited digital skill | Manage product listings and inventory; Producers pool |
 | S3 local economy and trust | Whole model |
 
