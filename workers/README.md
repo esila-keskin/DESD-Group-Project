@@ -1,27 +1,31 @@
-# Job workers (T2)
+# Job worker
 
-This folder contains a Node.js job worker for the two Camunda 8 processes, using the official `@camunda8/sdk` package.
+A Node.js job worker for the two Camunda 8 processes, using the official `@camunda8/sdk` package. It calls the three local services in `services/` (see `services/README.md`).
 
-| Job type | Used by | What it does |
+Every job type starts with `g51-`. The UWE cluster is shared by the whole module, and a worker takes any job of its type whichever group created it, so the prefix keeps our jobs to our worker.
+
+| Job type | BPMN task | Service call |
 |---|---|---|
-| `check-stock` | Functionality 1, stock check | Compares `basketItems` with `test-data/stock.json` and returns `stockOk` and `shortItems` |
-| `take-payment` | Functionality 2, payment | Simulates `approve` -> `APPROVED`, `decline` -> `DECLINED`, or raises BPMN error `PAYMENT_UNAVAILABLE` |
-| `update-inventory` | Functionality 2, after approval | Logs each stock reduction; a persistent inventory update is planned for Sprint 3 |
-| `notify-producer` | Functionality 2, once per producer | Logs the notification for that producer's part of the order |
+| `g51-check-stock` | M7 Check stock | `POST /stock/check` on inventory; returns `stockOk` and `shortItems` |
+| `g51-take-payment` | M8 Take payment | `POST /payments` on payment-sim; returns `paymentStatus`, `paymentId`, `cardLast4` |
+| `g51-update-inventory` | M8 Update inventory | `POST /deductions` on inventory; `409` becomes BPMN error `STOCK_CONFLICT` |
+| `g51-refund-payment` | M8 Refund payment | `POST /refunds` on payment-sim; returns `refundId`, `refundStatus` |
+| `g51-notify-producer` | M8 Notify producer (once per producer) | `POST /notifications`, only that producer's part of the order |
+| `g51-notify-customer` | M8 Send order confirmation, Tell customer about refund | `POST /notifications`; the message depends on `notificationType` |
 
 ## Run
 
-1. Install Node.js LTS.
+1. Install Node.js LTS (18 or later).
 2. Run `npm install` in this folder.
-3. Copy `.env.example` to `.env` and paste the cluster credentials supplied privately by the project lead. Never commit `.env`.
-4. Run `npm start`.
-
-The program prints `Workers started: check-stock, take-payment, update-inventory, notify-producer`, followed by one line for each job. Stop it with Ctrl+C.
+3. Create your own API client on the cluster with only the Orchestration Cluster API scope, then copy `.env.example` to `.env` and paste its Env Vars block. Never commit `.env`.
+4. Start the three services (see `services/README.md`).
+5. Run `npm start`. It prints `Workers started: g51-check-stock, ...` and one line per job. Stop it with Ctrl+C.
 
 ## Test
 
-Run `npm test`. The tests check the available-stock and insufficient-stock baskets, all three payment outcomes, and the inventory and notification messages. They do not require Camunda credentials.
+Run `npm test`. The unit tests check what every service answer means for the job (complete, BPMN error, or failure with or without retries). `integration.test.js` runs the worker logic against the three real services for the case where stock runs out after payment. No Camunda credentials are needed.
 
 ## Notes
 
 - Variable names follow `docs/process-variables.md`.
+- Errors that the BPMN models handle (`STOCK_CONFLICT`, `PAYMENT_UNAVAILABLE`) are thrown as BPMN errors. Technical faults fail the job, so Camunda retries it and then raises an incident.
