@@ -2,167 +2,6 @@
   "processId": "place-multivendor-order",
   "testCases": [
     {
-      "name": "T5 One producer, two items",
-      "description": "Eggs and honey, both from Hillside Farm. Split order produced one producer part of 1290. Delivery chosen, confirmed, payment approved in Tasklist. Commission 64.5 rounded half up to 65, producer receives 1225. One producer notification. Ends at Order placed.",
-      "instructions": [
-        {
-          "type": "CREATE_PROCESS_INSTANCE",
-          "processDefinitionSelector": {
-            "processDefinitionId": "place-multivendor-order"
-          },
-          "variables": {
-            "orderId": "ORD-1005",
-            "basketItems": [
-              {
-                "productId": "P1",
-                "productName": "Free-range eggs (6)",
-                "producerId": "PR1",
-                "producerName": "Hillside Farm",
-                "quantity": 2,
-                "unitPricePence": 320
-              },
-              {
-                "productId": "P3",
-                "productName": "Wildflower honey (340 g)",
-                "producerId": "PR1",
-                "producerName": "Hillside Farm",
-                "quantity": 1,
-                "unitPricePence": 650
-              }
-            ]
-          },
-          "runtimeInstructions": [
-            {
-              "type": "TERMINATE_PROCESS_INSTANCE",
-              "afterElementId": "Event_1g1yqnp"
-            }
-          ]
-        },
-        {
-          "type": "COMPLETE_USER_TASK",
-          "userTaskSelector": {
-            "elementId": "Activity_0stcl0p"
-          },
-          "variables": {
-            "customerName": "Test Customer",
-            "customerEmail": "test.customer@example.com"
-          }
-        },
-        {
-          "type": "COMPLETE_USER_TASK",
-          "userTaskSelector": {
-            "elementId": "Activity_1dzz5rv"
-          },
-          "variables": {
-            "producerParts": [
-              {
-                "fulfilmentMethod": "delivery"
-              }
-            ],
-            "orderConfirmed": true
-          }
-        },
-        {
-          "type": "ASSERT_VARIABLES",
-          "processInstanceSelector": {
-            "processDefinitionId": "place-multivendor-order"
-          },
-          "variables": {
-            "orderTotalPence": 1290
-          }
-        },
-        {
-          "type": "ASSERT_VARIABLES",
-          "processInstanceSelector": {
-            "processDefinitionId": "place-multivendor-order"
-          },
-          "variables": {
-            "commissionTotalPence": 65
-          }
-        },
-        {
-          "type": "ASSERT_VARIABLES",
-          "processInstanceSelector": {
-            "processDefinitionId": "place-multivendor-order"
-          },
-          "variables": {
-            "orderStatus": "CONFIRMED"
-          }
-        },
-        {
-          "type": "ASSERT_ELEMENT_INSTANCE",
-          "processInstanceSelector": {
-            "processDefinitionId": "place-multivendor-order"
-          },
-          "elementSelector": {
-            "elementId": "Event_1g1yqnp"
-          },
-          "state": "IS_COMPLETED"
-        }
-      ],
-      "metadata": {
-        "processInstanceId": "4503599681462852",
-        "coveredFlowNodes": [
-          {
-            "flowNodeId": "StartEvent_1",
-            "elementType": "bpmn:StartEvent"
-          },
-          {
-            "flowNodeId": "Activity_0stcl0p",
-            "elementType": "bpmn:UserTask"
-          },
-          {
-            "flowNodeId": "Gateway_17koz3k",
-            "elementType": "bpmn:ExclusiveGateway"
-          },
-          {
-            "flowNodeId": "Activity_1o5tk8a",
-            "elementType": "bpmn:ServiceTask"
-          },
-          {
-            "flowNodeId": "Gateway_1c9lh01",
-            "elementType": "bpmn:ExclusiveGateway"
-          },
-          {
-            "flowNodeId": "Activity_0adeec0",
-            "elementType": "bpmn:ScriptTask"
-          },
-          {
-            "flowNodeId": "Activity_1dzz5rv",
-            "elementType": "bpmn:UserTask"
-          },
-          {
-            "flowNodeId": "Gateway_05vttvi",
-            "elementType": "bpmn:ExclusiveGateway"
-          },
-          {
-            "flowNodeId": "Activity_0dz05sb",
-            "elementType": "bpmn:CallActivity"
-          },
-          {
-            "flowNodeId": "Gateway_0pzgw2d",
-            "elementType": "bpmn:ExclusiveGateway"
-          },
-          {
-            "flowNodeId": "Event_1g1yqnp",
-            "elementType": "bpmn:EndEvent"
-          }
-        ],
-        "coveredSequenceFlows": [
-          "Flow_1xnpk9v",
-          "Flow_1q0zp5u",
-          "Flow_12vwq71",
-          "Flow_0ww3pby",
-          "Flow_00if9ie",
-          "Flow_10o22ff",
-          "Flow_0zn7pe7",
-          "Flow_1kvican",
-          "Flow_134c5e9",
-          "Flow_0ljre5m"
-        ]
-      }
-    },
-    {
       "name": "T3 Customer does not confirm",
       "description": "In stock, delivery or collection chosen, but the confirm box left unticked. Order confirmed? took the No path. Ends at Order cancelled by customer. Payment process not started, no payment or order status set.",
       "instructions": [
@@ -1107,6 +946,192 @@
           "Flow_0osoyet",
           "Flow_134c5e9",
           "Flow_0ljre5m"
+        ]
+      }
+    },
+    {
+      "name": "T5 One producer, two items (Sprint 3)",
+      "description": "Eggs and honey, both from Hillside Farm, so the order has one producer part of 1290 pence. Delivery chosen, order confirmed and paid with the approved test card 4242. Commission is 5% of 1290 = 64.5, rounded half up to 65. One producer notification. Ends at Order placed.",
+      "instructions": [
+        {
+          "type": "CREATE_PROCESS_INSTANCE",
+          "processDefinitionSelector": {
+            "processDefinitionId": "place-multivendor-order"
+          },
+          "variables": {
+            "orderId": "ORD-3005",
+            "basketItems": [
+              {
+                "productId": "P1",
+                "productName": "Free-range eggs (6)",
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "quantity": 2,
+                "unitPricePence": 320
+              },
+              {
+                "productId": "P3",
+                "productName": "Wildflower honey (340 g)",
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "quantity": 1,
+                "unitPricePence": 650
+              }
+            ]
+          },
+          "runtimeInstructions": [
+            {
+              "type": "TERMINATE_PROCESS_INSTANCE",
+              "afterElementId": "Event_1g1yqnp"
+            }
+          ]
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_0stcl0p"
+          },
+          "variables": {
+            "customerName": "Test Customer",
+            "customerEmail": "test.customer@example.com"
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1dzz5rv"
+          },
+          "variables": {
+            "producerParts": [
+              {
+                "fulfilmentMethod": "delivery"
+              }
+            ],
+            "orderConfirmed": true
+          }
+        },
+        {
+          "type": "ASSERT_VARIABLES",
+          "processInstanceSelector": {
+            "processDefinitionId": "place-multivendor-order"
+          },
+          "variables": {
+            "orderTotalPence": 1290
+          }
+        },
+        {
+          "type": "ASSERT_VARIABLES",
+          "processInstanceSelector": {
+            "processDefinitionId": "place-multivendor-order"
+          },
+          "variables": {
+            "commissionTotalPence": 65
+          }
+        },
+        {
+          "type": "ASSERT_VARIABLES",
+          "processInstanceSelector": {
+            "processDefinitionId": "place-multivendor-order"
+          },
+          "variables": {
+            "orderStatus": "CONFIRMED"
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "place-multivendor-order"
+          },
+          "elementSelector": {
+            "elementId": "Event_1g1yqnp"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "4503599685429629",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "StartEvent_1",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Activity_0stcl0p",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_17koz3k",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1o5tk8a",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_1c9lh01",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_0adeec0",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Activity_1mfhkpf",
+            "elementType": "bpmn:BusinessRuleTask"
+          },
+          {
+            "flowNodeId": "Activity_1wj43og",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Gateway_0uiatxb",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1dzz5rv",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_05vttvi",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_00kb85e",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Gateway_02g3gj2",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_0dz05sb",
+            "elementType": "bpmn:CallActivity"
+          },
+          {
+            "flowNodeId": "Gateway_0pzgw2d",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Event_1g1yqnp",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_134c5e9",
+          "Flow_0ljre5m",
+          "Flow_1xnpk9v",
+          "Flow_1q0zp5u",
+          "Flow_12vwq71",
+          "Flow_0ww3pby",
+          "Flow_1rvw0jf",
+          "Flow_0rn7eeb",
+          "Flow_1veo7zz",
+          "Flow_1tczdaa",
+          "Flow_10o22ff",
+          "Flow_0jr4956",
+          "Flow_1el3sfg",
+          "Flow_0osoyet",
+          "Flow_1kvican"
         ]
       }
     }
