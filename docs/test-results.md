@@ -80,6 +80,7 @@ Saved versions in Web Modeler: "M7 drawn, not yet executable", "M7 executable v1
 | ID | Scenario | Input | Expected | Actual | Result | Run by | Evidence |
 |---|---|---|---|---|---|---|---|
 | T1 | Two producers, both delivery, paid | ORD-3001, basket-two-producers.json | Order placed; earliest dates 2026-12-10 and 2026-12-09; orderTotalPence 1090; commissionTotalPence 55; orderStatus CONFIRMED; invalidChoices [] | As expected | Pass | Esila Keskin | S3-T1-path.png, S3-T1-variables.png, S3-T1-producerParts.png, S3-T1-worker.png |
+| T2 | Short stock, customer amends | ORD-3002, basket-short-stock.json | Basket amended; order placed; orderTotalPence 1090; commissionTotalPence 55; orderStatus CONFIRMED; | As expected | Pass | Ella Morgan | S3-T2-path.png, S3-T2-variables.png, S3-T2-amend.png |
 | T6 | Choice not offered, then corrected | ORD-3006, basket-two-producers.json; Old Mill Bakery set to collection first | Form shown again with "Old Mill Bakery does not offer collection"; after changing to delivery, Order placed; invalidChoices [] | As expected | Pass | Esila Keskin | S3-T6-message.png, S3-T6-path.png, S3-T6-history.png |
 | T7 | Three producers, one offers collection only | ORD-3007, basket-three-producers.json | Avon Valley Dairy offered collection only from 2026-12-09; orderTotalPence 960; commissionTotalPence 49 (16 + 23 + 10); Order placed | As expected | Pass | Esila Keskin | S3-T7-form.png, S3-T7-path.png, S3-T7-variables.png |
 
@@ -87,6 +88,12 @@ Saved versions in Web Modeler: "M7 drawn, not yet executable", "M7 executable v1
 
 | ID | Scenario | Input | Expected | Actual | Result | Run by | Evidence |
 |---|---|---|---|---|---|---|---|
+| F2-a | Order confirmed after 1 attempt | ORD-3211, Test Customer, test.customer@example.com, basket-two-producers.json, 4242 4242 4242 4242| Order paid; paymentAttempts 1; orderStatus CONFIRMED;| As expected | Pass | Ella Morgan | S3-F2a-path.png, S3-F2a-variables.png |
+| F2-b | Order confirmed after 2 attempts | ORD-3202, Test Customer, test.customer@example.com, basket-two-producers.json, 4000 0000 0000 0002, 4242 4242 4242 4242 | Order paid; paymentAttempts 2; orderStatus CONFIRMED; | As expected | Pass | Ella Morgan | S3-F2b-path.png, S3-F2b-variables.png |
+| F2-c | Order unpaid after 3 attempts | ORD-3211, Test Customer, test.customer@example.com, basket-two-producers.json, 4000 0000 0000 0002 | Order unpaid; paymentAttempts 3; orderStatus UNPAID; | As expected | Pass | Ella Morgan | S3-F2c-path.png, S3-F2c-variables.png |
+| F2-d | Order unpaid after 1 attempt | ORD-3211, Test Customer, test.customer@example.com, basket-two-producers.json, 4000 0000 0000 0002 | Order unpaid; paymentAttempts 1; orderStatus UNPAID; | As expected | Pass | Ella Morgan | S3-F2d-path.png, S3-F2d-variables.png |
+| F2-e | Order unpaid, payment unavailable | ORD-3211, Test Customer, test.customer@example.com, basket-two-producers.json, 4000 0000 0000 0119 | Order unpaid; paymentAttempts 3; orderStatus UNPAID; | As expected | Pass | Ella Morgan | S3-F2e-path.png, S3-F2e-variables.png |
+| F2-f | Order refunded, low stock | ORD-3211, Test Customer, test.customer@example.com, basket-two-producers.json, 4242 4242 4242 4242 | Order refunded; paymentAttempts 1; orderStatus REFUNDED; paymentStatus APPROVED | As expected | Pass | Ella Morgan | S3-F2f-path.png, S3-F2f-variables.png |
 
 ### Failure and recovery tests
 
