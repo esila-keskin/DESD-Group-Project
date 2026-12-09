@@ -1,0 +1,962 @@
+{
+  "processId": "process-payment-commission",
+  "testCases": [
+    {
+      "name": "F2-b Order confirmed, 2 attempts",
+      "instructions": [
+        {
+          "type": "CREATE_PROCESS_INSTANCE",
+          "processDefinitionSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderId": "ORD-3202",
+            "customerName": "Test Customer",
+            "customerEmail": "test.customer@example.com",
+            "basketItems": [
+              {
+                "productId": "P1",
+                "productName": "Free-range eggs (6)",
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "quantity": 2,
+                "unitPricePence": 320
+              },
+              {
+                "productId": "P2",
+                "productName": "Sourdough loaf",
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "quantity": 1,
+                "unitPricePence": 450
+              }
+            ],
+            "producerParts": [
+              {
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-12",
+                "subtotalPence": 640
+              },
+              {
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-11",
+                "subtotalPence": 450
+              }
+            ],
+            "orderTotalPence": 1090,
+            "retryDelay": "PT1S"
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1muf6gd"
+          },
+          "variables": {
+            "cardholderName": "Test Customer",
+            "testCardNumber": "4000000000000002"
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1b34ye9"
+          },
+          "variables": {
+            "retryPayment": true
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1muf6gd"
+          },
+          "variables": {
+            "cardholderName": "Test Customer",
+            "testCardNumber": "4242424242424242"
+          }
+        },
+        {
+          "type": "ASSERT_VARIABLES",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderStatus": "CONFIRMED",
+            "paymentAttempts": 2
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "elementSelector": {
+            "elementId": "Event_0n0zfbw"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "4503599685378928",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "StartEvent_1",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Gateway_1oqi2gn",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1muf6gd",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_1rq6wws",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_05limqu",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Activity_0xalhrl",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_0fve4zz",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Gateway_1yg77ze",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1b34ye9",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_0msy8h1",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1wworen",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Activity_1di40os",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Activity_1b979ic",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Activity_0iyjxgc",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_0n0zfbw",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_073u1e3",
+          "Flow_02nkly2",
+          "Flow_1rvzzxz",
+          "Flow_1h3pian",
+          "Flow_07n6k85",
+          "Flow_1yqvjqy",
+          "Flow_01228dd",
+          "Flow_12jj8o5",
+          "Flow_16onj4i",
+          "Flow_0bpiazk",
+          "Flow_0b86b76",
+          "Flow_0r6yfq1",
+          "Flow_0qktwlm",
+          "Flow_0xmu1vn",
+          "Flow_1vphy8i"
+        ]
+      }
+    },
+    {
+      "name": "F2-c Order unpaid, 3 attempts",
+      "instructions": [
+        {
+          "type": "CREATE_PROCESS_INSTANCE",
+          "processDefinitionSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderId": "ORD-3203",
+            "customerName": "Test Customer",
+            "customerEmail": "test.customer@example.com",
+            "basketItems": [
+              {
+                "productId": "P1",
+                "productName": "Free-range eggs (6)",
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "quantity": 2,
+                "unitPricePence": 320
+              },
+              {
+                "productId": "P2",
+                "productName": "Sourdough loaf",
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "quantity": 1,
+                "unitPricePence": 450
+              }
+            ],
+            "producerParts": [
+              {
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-12",
+                "subtotalPence": 640
+              },
+              {
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-11",
+                "subtotalPence": 450
+              }
+            ],
+            "orderTotalPence": 1090,
+            "retryDelay": "PT1S"
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1muf6gd"
+          },
+          "variables": {
+            "cardholderName": "Test Customer",
+            "testCardNumber": "4000000000000002"
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1b34ye9"
+          },
+          "variables": {
+            "retryPayment": true
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1muf6gd"
+          },
+          "variables": {
+            "cardholderName": "Test Customer",
+            "testCardNumber": "4000000000000002"
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1b34ye9"
+          },
+          "variables": {
+            "retryPayment": true
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1muf6gd"
+          },
+          "variables": {
+            "cardholderName": "Test Customer",
+            "testCardNumber": "4000000000000002"
+          }
+        },
+        {
+          "type": "ASSERT_VARIABLES",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderStatus": "UNPAID",
+            "paymentAttempts": 3
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "elementSelector": {
+            "elementId": "Event_0aqerhl"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "4503599685380335",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "StartEvent_1",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Gateway_1oqi2gn",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1muf6gd",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_1rq6wws",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_05limqu",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Activity_0xalhrl",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_0fve4zz",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Gateway_1yg77ze",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1b34ye9",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_0msy8h1",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Event_0aqerhl",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_1rvzzxz",
+          "Flow_01228dd",
+          "Flow_12jj8o5",
+          "Flow_16onj4i",
+          "Flow_0bpiazk",
+          "Flow_02nkly2",
+          "Flow_0aax9nr",
+          "Flow_1h3pian",
+          "Flow_07n6k85",
+          "Flow_1yqvjqy",
+          "Flow_073u1e3"
+        ]
+      }
+    },
+    {
+      "name": "F2-d Order unpaid, 1 attempt",
+      "instructions": [
+        {
+          "type": "CREATE_PROCESS_INSTANCE",
+          "processDefinitionSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderId": "ORD-3204",
+            "customerName": "Test Customer",
+            "customerEmail": "test.customer@example.com",
+            "basketItems": [
+              {
+                "productId": "P1",
+                "productName": "Free-range eggs (6)",
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "quantity": 2,
+                "unitPricePence": 320
+              },
+              {
+                "productId": "P2",
+                "productName": "Sourdough loaf",
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "quantity": 1,
+                "unitPricePence": 450
+              }
+            ],
+            "producerParts": [
+              {
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-12",
+                "subtotalPence": 640
+              },
+              {
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-11",
+                "subtotalPence": 450
+              }
+            ],
+            "orderTotalPence": 1090,
+            "retryDelay": "PT1S"
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1muf6gd"
+          },
+          "variables": {
+            "cardholderName": "Test Customer",
+            "testCardNumber": "4000000000000002"
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1b34ye9"
+          },
+          "variables": {
+            "retryPayment": false
+          }
+        },
+        {
+          "type": "ASSERT_VARIABLES",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderStatus": "UNPAID",
+            "paymentAttempts": 1
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "elementSelector": {
+            "elementId": "Event_0aroag0"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "6755399499061784",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "StartEvent_1",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Gateway_1oqi2gn",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1muf6gd",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_1rq6wws",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_05limqu",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Activity_0xalhrl",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_0fve4zz",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Gateway_1yg77ze",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1b34ye9",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_0msy8h1",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Event_0aroag0",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_073u1e3",
+          "Flow_1yqvjqy",
+          "Flow_01228dd",
+          "Flow_12jj8o5",
+          "Flow_16onj4i",
+          "Flow_0bpiazk",
+          "Flow_02nkly2",
+          "Flow_1rvzzxz",
+          "Flow_1h3pian",
+          "Flow_1mzvgze"
+        ]
+      }
+    },
+    {
+      "name": "F2-a Order confirmed, 1 attempt",
+      "instructions": [
+        {
+          "type": "CREATE_PROCESS_INSTANCE",
+          "processDefinitionSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderId": "ORD-3211",
+            "customerName": "Test Customer",
+            "customerEmail": "test.customer@example.com",
+            "basketItems": [
+              {
+                "productId": "P1",
+                "productName": "Free-range eggs (6)",
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "quantity": 2,
+                "unitPricePence": 320
+              },
+              {
+                "productId": "P2",
+                "productName": "Sourdough loaf",
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "quantity": 1,
+                "unitPricePence": 450
+              }
+            ],
+            "producerParts": [
+              {
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-12",
+                "subtotalPence": 640
+              },
+              {
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-11",
+                "subtotalPence": 450
+              }
+            ],
+            "orderTotalPence": 1090,
+            "retryDelay": "PT1S"
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1muf6gd"
+          },
+          "variables": {
+            "cardholderName": "Test Customer",
+            "testCardNumber": "4242424242424242"
+          }
+        },
+        {
+          "type": "ASSERT_VARIABLES",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderStatus": "CONFIRMED",
+            "paymentAttempts": 1
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "elementSelector": {
+            "elementId": "Event_0n0zfbw"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "2251799872905647",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "StartEvent_1",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Gateway_1oqi2gn",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1muf6gd",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_1rq6wws",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_05limqu",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Activity_0xalhrl",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_0fve4zz",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1wworen",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Activity_1di40os",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Activity_1b979ic",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Activity_0iyjxgc",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_0n0zfbw",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_073u1e3",
+          "Flow_1yqvjqy",
+          "Flow_01228dd",
+          "Flow_12jj8o5",
+          "Flow_16onj4i",
+          "Flow_0bpiazk",
+          "Flow_0b86b76",
+          "Flow_0r6yfq1",
+          "Flow_0qktwlm",
+          "Flow_0xmu1vn",
+          "Flow_1vphy8i"
+        ]
+      }
+    },
+    {
+      "name": "F2-f Order refunded, 1 attempt",
+      "instructions": [
+        {
+          "type": "CREATE_PROCESS_INSTANCE",
+          "processDefinitionSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderId": "ORD-3216",
+            "customerName": "Test Customer",
+            "customerEmail": "test.customer@example.com",
+            "basketItems": [
+              {
+                "productId": "P1",
+                "productName": "Free-range eggs (6)",
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "quantity": 4,
+                "unitPricePence": 320
+              },
+              {
+                "productId": "P2",
+                "productName": "Sourdough loaf",
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "quantity": 1,
+                "unitPricePence": 450
+              }
+            ],
+            "producerParts": [
+              {
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-12",
+                "subtotalPence": 1280
+              },
+              {
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-11",
+                "subtotalPence": 450
+              }
+            ],
+            "orderTotalPence": 1730,
+            "retryDelay": "PT1S"
+          }
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1muf6gd"
+          },
+          "variables": {
+            "cardholderName": "Test Customer",
+            "testCardNumber": "4242424242424242"
+          }
+        },
+        {
+          "type": "ASSERT_VARIABLES",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderStatus": "REFUNDED",
+            "paymentAttempts": 1,
+            "paymentStatus": "APPROVED"
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "elementSelector": {
+            "elementId": "Event_1f222am"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "2251799872906600",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "StartEvent_1",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Gateway_1oqi2gn",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1muf6gd",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_1rq6wws",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_05limqu",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Activity_0xalhrl",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_0fve4zz",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1wworen",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_0n5cxvk",
+            "elementType": "bpmn:BoundaryEvent"
+          },
+          {
+            "flowNodeId": "Activity_00eg54l",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Activity_02autz7",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_1f222am",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_073u1e3",
+          "Flow_1yqvjqy",
+          "Flow_01228dd",
+          "Flow_12jj8o5",
+          "Flow_16onj4i",
+          "Flow_0bpiazk",
+          "Flow_0b86b76",
+          "Flow_09qjxb5",
+          "Flow_1wm04l3",
+          "Flow_0rzjuzd"
+        ]
+      }
+    },
+    {
+      "name": "F2-e Order unpaid, service unavailable",
+      "instructions": [
+        {
+          "type": "CREATE_PROCESS_INSTANCE",
+          "processDefinitionSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderId": "ORD-3217",
+            "customerName": "Test Customer",
+            "customerEmail": "test.customer@example.com",
+            "basketItems": [
+              {
+                "productId": "P1",
+                "productName": "Free-range eggs (6)",
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "quantity": 4,
+                "unitPricePence": 320
+              },
+              {
+                "productId": "P2",
+                "productName": "Sourdough loaf",
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "quantity": 1,
+                "unitPricePence": 450
+              }
+            ],
+            "producerParts": [
+              {
+                "producerId": "PR1",
+                "producerName": "Hillside Farm",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-12",
+                "subtotalPence": 1280
+              },
+              {
+                "producerId": "PR2",
+                "producerName": "Old Mill Bakery",
+                "fulfilmentMethod": "delivery",
+                "earliestDate": "2026-12-11",
+                "subtotalPence": 450
+              }
+            ],
+            "orderTotalPence": 1730,
+            "retryDelay": "PT1S"
+          },
+          "runtimeInstructions": [
+            {
+              "type": "TERMINATE_PROCESS_INSTANCE",
+              "afterElementId": "Event_0nhigz6"
+            }
+          ]
+        },
+        {
+          "type": "COMPLETE_USER_TASK",
+          "userTaskSelector": {
+            "elementId": "Activity_1muf6gd"
+          },
+          "variables": {
+            "cardholderName": "Test Customer",
+            "testCardNumber": "4000000000000119"
+          }
+        },
+        {
+          "type": "ASSERT_VARIABLES",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "variables": {
+            "orderStatus": "UNPAID",
+            "paymentAttempts": 3
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "process-payment-commission"
+          },
+          "elementSelector": {
+            "elementId": "Event_0nhigz6"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "2251799872922940",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "StartEvent_1",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Gateway_1oqi2gn",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_1muf6gd",
+            "elementType": "bpmn:UserTask"
+          },
+          {
+            "flowNodeId": "Gateway_1rq6wws",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_05limqu",
+            "elementType": "bpmn:ScriptTask"
+          },
+          {
+            "flowNodeId": "Activity_0xalhrl",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_05smdbd",
+            "elementType": "bpmn:BoundaryEvent"
+          },
+          {
+            "flowNodeId": "Gateway_1gcgci5",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Event_0safgti",
+            "elementType": "bpmn:IntermediateCatchEvent"
+          },
+          {
+            "flowNodeId": "Event_0nhigz6",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_073u1e3",
+          "Flow_1yqvjqy",
+          "Flow_01228dd",
+          "Flow_0yo1d6m",
+          "Flow_0h0s9zh",
+          "Flow_12jj8o5",
+          "Flow_16onj4i",
+          "Flow_1umldow",
+          "Flow_1brll1b"
+        ]
+      }
+    }
+  ]
+}
