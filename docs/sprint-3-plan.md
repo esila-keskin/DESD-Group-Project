@@ -26,21 +26,19 @@ From docs/operational-bpmn-justification.md, section 9, and the Sprint 2 risks:
 
 The plan of 28 November gave each service to a different member, with pull requests due by 2 December and a rule that Esila Keskin would take over any item not started by then. No service had been started by 8 December, so the three services were moved to Esila Keskin on 8 December and every other member was given smaller items they could finish in the time left (the "Changes to the plan" section below).
 
-[ESILA: update every Status cell just before the last commit. Write only what really happened.]
-
 | ID | Item | Planned owner | Done by | Status | Evidence |
 |---|---|---|---|---|---|
 | S3-1 | Stock, payment simulator and notification services (`services/`), and the worker calling them | Bruno Pedro (stock), Dylan (Ella) Morgan (payment), Mahtab Bin Lokman (notifications) | Esila Keskin | Done | services/, workers/worker-logic.js, commit 64ba084 |
 | S3-4 | Decision table `producer-fulfilment-options` and its use in M7 (D17, D18) | Esila Keskin | Esila Keskin | Done | models/operational/producer-fulfilment-options.dmn, T7, T8 |
-| S3-5 | M8: stock runs out after payment, refund and customer notice | Esila Keskin | Esila Keskin | Done | M8 model, F2-f, C1 |
+| S3-5 | M8: stock runs out after payment, refund and customer notice | Esila Keskin | Esila Keskin | Done | M8 model, F2-f, C1, C2 |
 | S3-6 | Payment form without `paymentScenario`, test card list and 16-digit check | Dylan (Ella) Morgan | Dylan (Ella) Morgan | Done | camunda/forms/f2-enter-payment.form, S3-F2-form-validation.png |
-| S3-7 | Test run of every path against the services, evidence and docs/test-results.md | Esila Keskin, Bruno Pedro | Esila Keskin (T1, T1-S, T6, T7, T8, C1, C2), Dylan (Ella) Morgan (T2, F2-a to F2-f), Mahtab Bin Lokman (T5, A1, A2) | In progress | docs/test-results.md |
-| S3-8 | Traceability matrix v3, from stakeholder goal down to model element, code and test ID | Esila Keskin | | In progress | docs/traceability-matrix.md |
-| S3-9 | LESP v2 tied to what was built | Dylan (Ella) Morgan (data and payment), Mahtab Bin Lokman (producers and customers) | Dylan (Ella) Morgan (L1, L2, P2) | In progress | docs/lesp-considerations.md |
-| S3-10 | docs/task2-integration.md: how the Task 2 web app starts and drives the processes | Mahtab Bin Lokman | | In progress | docs/task2-integration.md |
-| S3-11 | Contribution matrix, signed by each member from their own account | Everyone | | In progress | docs/contribution-matrix.md |
-| S3-12 | Repository tidy-up: README run steps, decision statuses, tag `sprint-3-final` | Esila Keskin | Esila Keskin | In progress | README.md, docs/decisions-and-assumptions.md |
-| S3-13 | Walkthrough call: each member explains a part they did not build | Everyone | | Planned for 9 December, 20:00 | |
+| S3-7 | Test run of every path against the services, evidence and docs/test-results.md | Esila Keskin, Bruno Pedro | Esila Keskin (T1, T1-S, T6, T7, T8, C1, C2, M8 Run all), Dylan (Ella) Morgan (T2, F2-a to F2-f), Mahtab Bin Lokman (T5, A1, A2) | Done, except failure tests F3-a to F3-c, which were not run | docs/test-results.md, docs/test-evidence/, camunda/tests/ |
+| S3-8 | Traceability matrix v3, from stakeholder goal down to model element, code and test ID | Esila Keskin | Esila Keskin (sections 10 and 11), Mahtab Bin Lokman (section 5 rows) | Done | docs/traceability-matrix.md |
+| S3-9 | LESP v2 tied to what was built | Dylan (Ella) Morgan (data and payment), Mahtab Bin Lokman (producers and customers) | Dylan (Ella) Morgan (L1, L2, P2), Mahtab Bin Lokman (L1, L7, E1, S1) | Done | docs/lesp-considerations.md |
+| S3-10 | docs/task2-integration.md: how the Task 2 web app starts and drives the processes | Mahtab Bin Lokman | Mahtab Bin Lokman | Done | docs/task2-integration.md, pull request #65 |
+| S3-11 | Contribution matrix, signed by each member from their own account | Everyone | Esila Keskin (contents); each member (own signature) | Done when all four lines are signed | docs/contribution-matrix.md |
+| S3-12 | Repository tidy-up: README run steps, decision statuses, tag `sprint-3-final` | Esila Keskin | Esila Keskin | Done | README.md, docs/decisions-and-assumptions.md, tag sprint-3-final |
+| S3-13 | Walkthrough call: each member explains a part they did not build | Everyone | | Not held. The group worked through the group chat instead | |
 
 ## Changes to the plan
 
@@ -83,7 +81,7 @@ Rules every service follows:
 | 30 November | Job types prefixed `g51-` |
 | 2 December | Service pull requests due (none opened) |
 | 8 December | Work split again |
-| 9 December | Models, services and worker pushed, full test run, walkthrough call at 20:00 |
+| 9 December | Models, services and worker pushed, full test run |
 | 10 December | Contribution matrix signed. Last commit by 11:30. Submission point 14:00 |
 
 ## Risks
@@ -92,9 +90,9 @@ Rules every service follows:
 |---|---|---|
 | Services started late | Less time to test against them | Services were kept small, with no packages, and tested with unit tests and an integration test before the cluster runs |
 | The module cluster is unavailable on the review day | No live demo | Every model, form, decision table and test case is exported to the repository, with screenshots of each test (R11) |
-| Members cannot explain parts they did not build | Lower Q&A marks; any member can be asked about any model | Walkthrough call on 9 December |
+| Members cannot explain parts they did not build | Lower Q&A marks; any member can be asked about any model | A walkthrough call was planned for 9 December but not held; questions were answered in the group chat instead. Each member should read the README run steps and docs/test-results.md before the review |
 | Tests share one stock file with 3 egg boxes | Two people testing at once take each other's stock | One tester at a time, with a stock reset before each test. Found by test C1 |
 
 ## Review
 
-[ESILA: after the last test run, write 3 to 5 sentences in your own words: what worked, what did not, and what the group would do differently. Keep it honest about the late start.]
+Both functionalities now run end to end against the three services, and every path in M7 and M8 was run and recorded with screenshots, including a refund that happened without being set up when two orders needed the same last egg boxes (C1, C2). The weak point was the start: the plan gave each service to a different member, but none had been started by 8 December, so the services were written in the last two days and the rest of the work was split again into smaller pieces. Because of that, most testing happened on one laptop on 9 December, there was little time for pull request reviews, and the failure tests F3-a to F3-c were not run. Next time we would agree a check-in a few days into the sprint, so an item that has not started is noticed and moved early rather than at the end.

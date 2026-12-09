@@ -120,10 +120,7 @@ Evidence is the commit history, pull requests and issues in this repository, and
 
 ### Bruno Pedro (GitHub: brunopedro2910)
 
-| Date | Work | Evidence |
-|---|---|---|
-
-[ESILA: add a row only for work Bruno has really done in Sprint 3, with its evidence (pull request review, T3, F3 tests). If there is none by the last commit, replace this bracket with: "No Sprint 3 work recorded by 10 December 2026."]
+No Sprint 3 work recorded by 10 December 2026.
 
 ## 2. Communication with the group
 
