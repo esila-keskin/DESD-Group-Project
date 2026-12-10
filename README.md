@@ -119,4 +119,5 @@ Each member declares their own use, and each can explain the work they present.
 - Mahtab Bin Lokman: Mahtab Bin Lokman have used Claude AI (an AI chatbot) to help in understanding the tasks more accurately and to tidy the grammar and structure the issue comments and f1-open-questions.md. The questions, suggestions and choices are from own thought, and  haven’t used it to create any models or code. In Sprint 3 I used it to understand the Camunda REST API and to help word the Task 2 document and the variables list, and I checked every part against the models and the Camunda 8.9 docs.
 - Ella Morgan: No use of generative AI for current tasks.
 - Bruno Pedro used OpenAI Codex to help interpret the Sprint 2 requirements, draft the process-variable and test-data documentation, and implement and test the Node.js Camunda workers. All outputs were reviewed against the project requirements and official Camunda documentation, and no live credentials or payment data were provided.
+- In Sprint 3, Bruno Pedro used OpenAI Codex to run the worker and service tests, check the duplicate inventory deduction over HTTP, and document the verified results.
 
