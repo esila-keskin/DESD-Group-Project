@@ -1,6 +1,6 @@
 # Traceability matrix
 
-Group 51, Bristol Regional Food Network (Use Case 2). Sections 1 to 6: Sprint 1, 28 October 2026. Sections 7 to 9: Sprint 2, 19 November 2026.
+Group 51, Bristol Regional Food Network (Use Case 2). Sections 1 to 6: Sprint 1, 28 October 2026. Sections 7 to 9: Sprint 2, 19 November 2026. Sections 10 and 11: Sprint 3, 10 December 2026.
 
 This document shows how each stakeholder goal is carried through the strategic BPMN model, the requirements and the product backlog. It answers the brief's requirement for "clear alignment between the strategic process model and the stakeholder goals and dependencies". The i* Strategic Dependency and Rationale models are assessed in Sprint 2; this matrix is the Sprint 1 starting point for them.
 
@@ -80,20 +80,20 @@ Softgoals from the case study that the i* SR model will develop: ease of use for
 
 | LESP item | Model element it affects |
 |---|---|
-| L1 personal data in orders | Basket and checkout details; Order confirmation; Place multi-vendor order |
+| L1 personal data in orders | Basket and checkout details; Order confirmation; Place multi-vendor order; Notify producer (each producer gets only its own part) |
 | L2 payment data and regulation | Payment request; Payment result; Process payment and commission; Payment Provider |
 | L3 holding money for producers | Settle producer payments weekly; Settlement statement |
 | L4 allergen and best-before information | Manage product listings and inventory; Listing and stock updates |
 | L5 organic claims | Certification check request; Certification result; Certification Service |
 | L6 traceability and recall | Handle quality and safety concerns and its four messages |
-| L7 online selling to consumers | Place multi-vendor order; Order confirmation |
+| L7 online selling to consumers | Place multi-vendor order; Order confirmation; Look up producer fulfilment options; Check fulfilment choices; f1-confirm-order message |
 | L8 marketing messages | Publish surplus offers and community content |
-| E1 fair treatment of small producers | Browse and search catalogue; Process payment and commission |
+| E1 fair treatment of small producers | Browse and search catalogue; Process payment and commission; decision table producer-fulfilment-options |
 | E2 accuracy of food-miles claims | Report food miles |
 | E3 vulnerable customers | Safety notification; Handle quality and safety concerns |
 | E4 trust in money calculations | Settle producer payments weekly; Process payment and commission |
 | E5 safe food-waste discounts | Publish surplus offers and community content |
-| S1 accessibility | Camunda Forms (Sprint 2); Basket and checkout details; Order confirmation |
+| S1 accessibility | Camunda Forms, keyboard check in Sprint 3 (tests A1 and A2); Basket and checkout details; Order confirmation |
 | S2 producers with limited digital skill | Manage product listings and inventory; Producers pool |
 | S3 local economy and trust | Whole model |
 
@@ -162,3 +162,37 @@ Softgoals from the case study that the i* SR model will develop: ease of use for
 | US12 | Retry payment loop | F2-b, F2-c, F2-d |
 | US13 | Error boundary event and automatic retry | F2-e |
 | US14, US15 | Calculate commission | F2-a, T5 |
+
+## 10. Requirements to model elements, code and tests (Sprint 3)
+
+Each row follows one requirement from docs/case-study-analysis.md down to the model element that meets it, the code or file behind that element, and the test that shows it working. Test IDs are in docs/test-results.md.
+
+| Requirement | Model element | Form, decision table, job type or code | Test |
+|---|---|---|---|
+| FR8, FR9: each supplier's responsibilities, delivery arrangements and collection shown | M7: Split order by producer and work out total; Look up producer fulfilment options; Add delivery and collection dates; Choose delivery or collection and confirm order | FEEL scripts; `producer-fulfilment-options.dmn`; `f1-confirm-order` | T1, T5, T7, T8 |
+| FR8: only methods a producer offers can be chosen | M7: Check fulfilment choices; Choices allowed? (loop back to the confirm form) | FEEL script; message in `f1-confirm-order` | T6 |
+| FR3: producers get their order with notice | M7: notice days from the decision table; M8: Notify producer | `g51-notify-producer`; services/notifications | T1-S, T8 |
+| FR10: multi-vendor payment and 5% commission | M8: Take payment; Calculate commission | `g51-take-payment`; services/payment-sim; FEEL script | F2-a, T1 (55), T5 (65), T7 (49), T8 (65) |
+| FR17, FR18: stock checked at checkout, customer asked to amend | M7: Check stock; Enough stock?; Amend quantities | `g51-check-stock`; services/inventory; `f1-amend-order` | T2 |
+| FR17: stock taken off once, after payment | M8: Update inventory | `g51-update-inventory`; services/inventory (all or nothing, once per order) | T1-S, F2-a |
+| FR19: declined payment can be retried | M8: Payment result?; Declined: attempts left?; Retry payment; Try again? | `f2-retry-payment` | F2-b, F2-c, F2-d |
+| FR19, NFR7: payment service unavailable does not stop the flow | M8: Payment service unavailable (error boundary event); Unavailable: attempts left?; Wait 10 seconds | `PAYMENT_UNAVAILABLE` raised by the worker; card number kept for the retry | F2-e |
+| Stock gone between checkout and payment (found from D21) | M8: Stock ran out; Refund payment; Tell customer about refund; Not placed: refunded. M7: Order status?; Order not placed (refunded) | `STOCK_CONFLICT`; `g51-refund-payment`; `g51-notify-customer` | F2-f, F3-a, C1, C2 |
+| Customer told the result | M8: Send order confirmation; Tell customer about refund | `g51-notify-customer`; services/notifications | T1-S, F2-f, F3-a |
+| A service that does not answer does not lose the order (D26) | M7: Check stock (3 tries, then an incident in Operate) | `g51-check-stock` fails the job with a 5-second back-off; an operator retries the incident once the service is back | F3-b |
+| NFR2, NFR3, NFR4: sandbox payments only, card details not kept | M8: Enter payment details; Take payment | `f2-enter-payment` (16-digit check, test cards only); services/payment-sim keeps the last 4 digits | F2-a, T1-S, A2 |
+| S1: forms usable by keyboard | Camunda forms | `f1-confirm-order`, `f2-enter-payment` | A1, A2 |
+| Jobs repeated after a worker restart do not charge or deduct twice | M8: Take payment; Update inventory; Refund payment | services keyed on order ID (and attempt); unit tests in services/ and workers/ | `npm test`, F3-c |
+
+## 11. Backlog items in Sprint 3
+
+| Item | Delivered by | Test |
+|---|---|---|
+| S3-1 | services/; workers/worker-logic.js, workers/services-client.js | T1-S, F2-a to F2-f, F3-a to F3-c; `npm test` |
+| S3-4 | models/operational/producer-fulfilment-options.dmn; M7 | T6, T7, T8 |
+| S3-5 | M8 refund path | F2-f, F3-a, C1, C2 |
+| S3-6 | camunda/forms/f2-enter-payment.form | F2-a to F2-f, A2 |
+| S3-7 | docs/test-results.md; camunda/tests/; docs/test-evidence/ | All |
+| S3-8 | Sections 10 and 11 of this document | |
+| S3-9 | docs/lesp-considerations.md; section 5 of this document | A1, A2 |
+| S3-10 | docs/task2-integration.md | |

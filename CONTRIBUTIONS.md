@@ -86,6 +86,46 @@ Evidence is the commit history, pull requests and issues in this repository, and
 | 16 November 2026 | Wrote the Node.js job worker with unit tests | workers/; pull request #53 |
 | 15 November 2026 | Wrote his generative AI statement in the README | Commit 4293bf9 |
 
+## 1b. Sprint 3 work
+
+### Esila Keskin (GitHub: esila-keskin)
+
+| Date | Work | Evidence |
+|---|---|---|
+| 28 November 2026 | Wrote the Sprint 3 plan with an item per member | docs/sprint-3-plan.md |
+| 30 November 2026 | Built the decision table `producer-fulfilment-options` and renamed every job type with the `g51-` prefix | models/operational/producer-fulfilment-options.dmn; D28, D30 |
+| 7 December 2026 | Changed M7 (fulfilment options lookup, dates, choice check loop, Order status? and three end events) and M8 (refund path, order confirmation), and ran T1, T6 and T7 | models/operational/; docs/test-evidence/S3-T1-*, S3-T6-*, S3-T7-* |
+| 8 December 2026 | Took over S3-1 and split the remaining work, with step-by-step instructions for each member | docs/sprint-3-plan.md, "Changes to the plan" |
+| 9 December 2026 | Wrote the stock, payment simulator and notification services and changed the worker to call them, with unit and integration tests | services/; workers/; commit 64ba084 |
+| 9 December 2026 | Fixed M8 so the card number is kept for the automatic retry, and exported both models, the forms and both test files | Commits 1eab9b9, e184905, f804e49 |
+| 9 December 2026 | Ran T8, T1-S and the M8 "Run all", and recorded C1 and C2 | docs/test-results.md; docs/test-evidence/ |
+| 9 December 2026 | Wrote decisions D21 to D31, the README run steps, and the Sprint 3 sections of the operational justification and traceability matrix | docs/decisions-and-assumptions.md; README.md; commits 41086ee, c30f449 |
+| 9 December 2026 | Corrected LESP row L2 (card number kept for the automatic retry and cleared when the process ends) and wrote row L9 (refund when the goods cannot be supplied, Consumer Rights Act 2015 section 28) | docs/lesp-considerations.md; commit 4bc580c |
+| 10 December 2026 | Merged Bruno Pedro's pull request, ran T3-R, F3-a and F3-b against the services, and ran F3-c again for its screenshot | docs/test-results.md; docs/test-evidence/S3-T3-replay.png, S3-F3*; pull request #66 |
+
+### Mahtab Bin Lokman (GitHub: justmahtab)
+
+| Date | Work | Evidence |
+|---|---|---|
+| 9 December 2026 | Updated the process variables for Sprint 3 | docs/process-variables.md; commit b7cbc18 |
+| 9 December 2026 | Wrote how the Task 2 web app starts and drives the two processes | docs/task2-integration.md; commit 881cba6 |
+| 9 December 2026 | Updated LESP rows L1, L7, E1 and S1 and the matching traceability rows | docs/lesp-considerations.md; docs/traceability-matrix.md section 5; commits 56d5a6b, 1e2f298 |
+| 9 December 2026 | Ran T5 on the Sprint 3 model and the keyboard checks A1 and A2 | docs/test-results.md; docs/test-evidence/S3-T5-*, S3-A11y-*; commits 554130a, 1095cf5; pull request #65 |
+
+### Dylan (Ella) Morgan (GitHub: SxyIronGolem)
+
+| Date | Work | Evidence |
+|---|---|---|
+| 9 December 2026 | Rebuilt the payment form without `paymentScenario`, with the test card list and the 16-digit check | camunda/forms/f2-enter-payment.form; commit 81d8788 |
+| 9 December 2026 | Ran T2 and F2-a to F2-f against the services | docs/test-results.md; docs/test-evidence/S3-T2-*, S3-F2*; commit e611903 |
+| 9 December 2026 | Updated the payment scenarios and LESP rows L1, L2 and P2 | docs/payment-scenarios.md; docs/lesp-considerations.md; commit d796216 |
+
+### Bruno Pedro (GitHub: brunopedro2910)
+
+| Date | Work | Evidence |
+|---|---|---|
+| 9 December 2026 | Ran F3-c (the same stock deduction sent twice) against the stock service and recorded it, ran the worker and service unit tests, and added his AI statement to the README | docs/test-results.md; README.md; commit a9d2df1; pull request #66 |
+
 ## 2. Communication with the group
 
 Each attempt to contact a member or the module team is recorded here with its date and method.
@@ -104,6 +144,11 @@ Owners are agreed at group meetings and recorded here with the date. Until then 
 | 12 November 2026 | T1, forms for Functionality 2; payment scenarios; Q8 decision | Dylan (Ella) Morgan |
 | 12 November 2026 | T2, job worker; T3, process variable contract and test data | Bruno Pedro |
 | 19 November 2026 | T1, forms for Functionality 1, moved because Mahtab could not use his Camunda account | Esila Keskin |
+| 28 November 2026 | S3-1 services: stock (Bruno Pedro), payment simulator (Dylan (Ella) Morgan), notifications (Mahtab Bin Lokman) | As named |
+| 8 December 2026 | S3-1 services and worker, moved because no service had been started | Esila Keskin |
+| 8 December 2026 | Pull request reviews, T3 replay, failure tests F3-a to F3-c | Bruno Pedro |
+| 8 December 2026 | T2 replay, payment form, F2-a to F2-f, LESP rows L1, L2, L9 and P2 | Dylan (Ella) Morgan |
+| 8 December 2026 | T5 replay, keyboard check, process variables, Task 2 document, LESP rows L1, L7, S1 and E1 | Mahtab Bin Lokman |
 
 ## 4. Roles and membership
 

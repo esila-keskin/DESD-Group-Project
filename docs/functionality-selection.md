@@ -100,10 +100,10 @@ Backlog: the user stories US1 to US7, T1 and M7 belong to Functionality 1; US8 t
 - Each producer fulfils its own part of an order; the case study names no courier.
 - Commission is calculated per producer and then summed for the marketplace.
 - A simulated payment service is enough for Task 1.
-- Risk: the module team may want the notification boundary drawn differently. Mitigation: the operational model keeps notification as one clearly separable step, so it can move between the two functionalities without redesign.
+- Risk: producer notification could reasonably belong to either functionality. Mitigation: the operational model keeps notification as one clearly separable step, so it can move between the two functionalities without redesign.
 - Both functionalities must later be integrated into the Task 2 product, so process variables and the hand-off data above are kept explicit.
 
 Further assumptions and decisions are recorded in `docs/decisions-and-assumptions.md`.
 
 ## Agreement status
-Proposed as the two candidate functionalities for Sprint 1. To be confirmed with the module team before Sprint 2 implementation begins.
+Proposed as the two candidate functionalities in Sprint 1, adopted by the group at Sprint 2 planning, and built in Sprints 2 and 3.

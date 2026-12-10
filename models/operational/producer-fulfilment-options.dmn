@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1yejhe2" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Web Modeler" exporterVersion="5c6bc82" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <decision id="producer-fulfilment-options" name="Producer fulfilment options">
+    <description>Which fulfilment methods each producer offers and how many days' notice it needs. Never less than 2 days (FR3). Implements D17 and D18.</description>
+    <decisionTable id="DecisionTable_1vsewrx">
+      <input id="Input_1" label="Producer">
+        <inputExpression id="InputExpression_1" typeRef="string">
+          <text>producerId</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Offers delivery" name="offersDelivery" typeRef="boolean" />
+      <output id="OutputClause_077vfj8" label="Offers collection" name="offersCollection" typeRef="boolean" />
+      <output id="OutputClause_0okh4ea" label="Delivery notice (days)" name="deliveryNoticeDays" typeRef="number" />
+      <output id="OutputClause_1xadn2p" label="Collection notice (days)" name="collectionNoticeDays" typeRef="number" />
+      <rule id="DecisionRule_1scem37">
+        <description>Hillside Farm delivers on its own rounds, so delivery needs one more day</description>
+        <inputEntry id="UnaryTests_0whf822">
+          <text>"PR1"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_00e04o6">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0m2jbls">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1kxgy63">
+          <text>3</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_192jy4v">
+          <text>2</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_187o6gq">
+        <description>Old Mill Bakery delivers only</description>
+        <inputEntry id="UnaryTests_1a5px0t">
+          <text>"PR2"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1ro0zxe">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_187xyv1">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_07yvefn">
+          <text>2</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1231qul">
+          <text>null</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_15ivk7z">
+        <description>Avon Valley Dairy: collection from the farm only</description>
+        <inputEntry id="UnaryTests_0bcstzq">
+          <text>"PR3"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0ep0mlk">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1oqwu4n">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1r9bd6a">
+          <text>null</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ouzzhg">
+          <text>2</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1pcv3ml">
+        <description>Producer has not set options yet: collection only, minimum notice (FR3)</description>
+        <inputEntry id="UnaryTests_032gkfz">
+          <text>not("PR1","PR2","PR3")</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_09m2xnz">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0i1efl8">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ahwgp7">
+          <text>null</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ashqoq">
+          <text>2</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="producer-fulfilment-options">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
