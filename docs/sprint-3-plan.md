@@ -36,7 +36,7 @@ The plan of 28 November gave each service to a different member, with pull reque
 | S3-8 | Traceability matrix v3, from stakeholder goal down to model element, code and test ID | Esila Keskin | Esila Keskin (sections 10 and 11), Mahtab Bin Lokman (section 5 rows) | Done | docs/traceability-matrix.md |
 | S3-9 | LESP v2 tied to what was built | Dylan (Ella) Morgan (data and payment), Mahtab Bin Lokman (producers and customers) | Dylan (Ella) Morgan (L1, L2, P2), Mahtab Bin Lokman (L1, L7, E1, S1) | Done | docs/lesp-considerations.md |
 | S3-10 | docs/task2-integration.md: how the Task 2 web app starts and drives the processes | Mahtab Bin Lokman | Mahtab Bin Lokman | Done | docs/task2-integration.md, pull request #65 |
-| S3-11 | Contribution matrix, signed by each member from their own account | Everyone | Esila Keskin (contents); each member (own signature) | Done when all four lines are signed | docs/contribution-matrix.md |
+| S3-11 | Contribution matrix, signed by each member | Everyone | Esila Keskin (contents); each member (agreed the shares and sent their signature line) | Done: shares agreed in the group chat, signature lines sent by each member and added by Esila | docs/contribution-matrix.md |
 | S3-12 | Repository tidy-up: README run steps, decision statuses, tag `sprint-3-final` | Esila Keskin | Esila Keskin | Done | README.md, docs/decisions-and-assumptions.md, tag sprint-3-final |
 | S3-13 | Walkthrough call: each member explains a part they did not build | Everyone | | Not held. The group worked through the group chat instead | |
 

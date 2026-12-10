@@ -13,7 +13,7 @@ The detailed, dated record is in CONTRIBUTIONS.md and in the commit, pull reques
 
 ## Signatures
 
-Each member adds their own line below, in a commit from their own GitHub account.
+Each member agreed the shares in the group chat on 10 December 2026 and sent their signature line, which Esila added.
 
 - Esila Keskin (esila-keskin), 10 December 2026: I agree with the contributions and shares above.
 - Dylan (Ella) Morgan (SxyIronGolem), 10 December 2026: I agree with the contributions and shares above.
