@@ -177,19 +177,20 @@ Each row follows one requirement from docs/case-study-analysis.md down to the mo
 | FR17: stock taken off once, after payment | M8: Update inventory | `g51-update-inventory`; services/inventory (all or nothing, once per order) | T1-S, F2-a |
 | FR19: declined payment can be retried | M8: Payment result?; Declined: attempts left?; Retry payment; Try again? | `f2-retry-payment` | F2-b, F2-c, F2-d |
 | FR19, NFR7: payment service unavailable does not stop the flow | M8: Payment service unavailable (error boundary event); Unavailable: attempts left?; Wait 10 seconds | `PAYMENT_UNAVAILABLE` raised by the worker; card number kept for the retry | F2-e |
-| Stock gone between checkout and payment (found from D21) | M8: Stock ran out; Refund payment; Tell customer about refund; Not placed: refunded. M7: Order status?; Order not placed (refunded) | `STOCK_CONFLICT`; `g51-refund-payment`; `g51-notify-customer` | F2-f, C1, C2 |
-| Customer told the result | M8: Send order confirmation; Tell customer about refund | `g51-notify-customer`; services/notifications | T1-S, F2-f |
+| Stock gone between checkout and payment (found from D21) | M8: Stock ran out; Refund payment; Tell customer about refund; Not placed: refunded. M7: Order status?; Order not placed (refunded) | `STOCK_CONFLICT`; `g51-refund-payment`; `g51-notify-customer` | F2-f, F3-a, C1, C2 |
+| Customer told the result | M8: Send order confirmation; Tell customer about refund | `g51-notify-customer`; services/notifications | T1-S, F2-f, F3-a |
+| A service that does not answer does not lose the order (D26) | M7: Check stock (3 tries, then an incident in Operate) | `g51-check-stock` fails the job with a 5-second back-off; an operator retries the incident once the service is back | F3-b |
 | NFR2, NFR3, NFR4: sandbox payments only, card details not kept | M8: Enter payment details; Take payment | `f2-enter-payment` (16-digit check, test cards only); services/payment-sim keeps the last 4 digits | F2-a, T1-S, A2 |
 | S1: forms usable by keyboard | Camunda forms | `f1-confirm-order`, `f2-enter-payment` | A1, A2 |
-| Jobs repeated after a worker restart do not charge or deduct twice | M8: Take payment; Update inventory; Refund payment | services keyed on order ID (and attempt); unit tests in services/ and workers/ | `npm test` |
+| Jobs repeated after a worker restart do not charge or deduct twice | M8: Take payment; Update inventory; Refund payment | services keyed on order ID (and attempt); unit tests in services/ and workers/ | `npm test`, F3-c |
 
 ## 11. Backlog items in Sprint 3
 
 | Item | Delivered by | Test |
 |---|---|---|
-| S3-1 | services/; workers/worker-logic.js, workers/services-client.js | T1-S, F2-a to F2-f; `npm test` |
+| S3-1 | services/; workers/worker-logic.js, workers/services-client.js | T1-S, F2-a to F2-f, F3-a to F3-c; `npm test` |
 | S3-4 | models/operational/producer-fulfilment-options.dmn; M7 | T6, T7, T8 |
-| S3-5 | M8 refund path | F2-f, C1, C2 |
+| S3-5 | M8 refund path | F2-f, F3-a, C1, C2 |
 | S3-6 | camunda/forms/f2-enter-payment.form | F2-a to F2-f, A2 |
 | S3-7 | docs/test-results.md; camunda/tests/; docs/test-evidence/ | All |
 | S3-8 | Sections 10 and 11 of this document | |

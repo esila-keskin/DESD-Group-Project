@@ -100,6 +100,8 @@ Evidence is the commit history, pull requests and issues in this repository, and
 | 9 December 2026 | Fixed M8 so the card number is kept for the automatic retry, and exported both models, the forms and both test files | Commits 1eab9b9, e184905, f804e49 |
 | 9 December 2026 | Ran T8, T1-S and the M8 "Run all", and recorded C1 and C2 | docs/test-results.md; docs/test-evidence/ |
 | 9 December 2026 | Wrote decisions D21 to D31, the README run steps, and the Sprint 3 sections of the operational justification and traceability matrix | docs/decisions-and-assumptions.md; README.md; commits 41086ee, c30f449 |
+| 9 December 2026 | Corrected LESP row L2 (card number kept for the automatic retry and cleared when the process ends) and wrote row L9 (refund when the goods cannot be supplied, Consumer Rights Act 2015 section 28) | docs/lesp-considerations.md; commit 4bc580c |
+| 10 December 2026 | Merged Bruno Pedro's pull request, ran T3-R, F3-a and F3-b against the services, and ran F3-c again for its screenshot | docs/test-results.md; docs/test-evidence/S3-T3-replay.png, S3-F3*; pull request #66 |
 
 ### Mahtab Bin Lokman (GitHub: justmahtab)
 
@@ -120,7 +122,9 @@ Evidence is the commit history, pull requests and issues in this repository, and
 
 ### Bruno Pedro (GitHub: brunopedro2910)
 
-No Sprint 3 work recorded by 10 December 2026.
+| Date | Work | Evidence |
+|---|---|---|
+| 9 December 2026 | Ran F3-c (the same stock deduction sent twice) against the stock service and recorded it, ran the worker and service unit tests, and added his AI statement to the README | docs/test-results.md; README.md; commit a9d2df1; pull request #66 |
 
 ## 2. Communication with the group
 
