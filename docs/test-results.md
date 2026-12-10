@@ -107,6 +107,12 @@ Saved versions in Web Modeler: "M7 drawn, not yet executable", "M7 executable v1
 | C1 | Found during testing: two orders for the last egg boxes at the same time | ORD-3008 (T8 basket) passed the stock check with 3 egg boxes in stock; while its forms were open, ORD-3202 (F2-b) was paid at 14:46 and took 2; ORD-3008 was paid at 14:55 | Deduction refused with 409, BPMN error STOCK_CONFLICT, payment PAY-0011 refunded (REF-0002, 1290 pence), customer told, Order not placed (refunded) | As expected. Nothing was set up for this; it happened because stock is not reserved (D21) and shows the refund path (D25) working | Pass | Esila Keskin | S3-race-refund-path.png, S3-race-refund-variables.png |
 | C2 | Found during "Run all" for M8: the replayed test cases share one inventory service | All six F2 test cases replayed with no stock reset between them; F2-a and F2-b each need 2 of the 3 egg boxes | One of them is paid, its deduction refused with 409, and it takes the refund path | F2-a took the egg boxes; F2-b was paid on attempt 2, then got STOCK_CONFLICT and ended REFUNDED instead of CONFIRMED (the assertion message is in S3-M8-run-all-F2b-reason.png). Same cause as C1: stock is not reserved (D21), and the refund path (D25) worked | Pass (refund path); F2-b passes when run alone after a reset | Esila Keskin | S3-M8-run-all.png, S3-M8-run-all-F2b-reason.png, S3-M8-F2b-rerun.png |
 
+| F3-a | Stock runs out after payment | ORD-3101 | Refund and customer notification after stock conflict | Automated test passed. Live Camunda run pending. | Pending live verification | Bruno Pedro | — |
+| F3-b | Inventory service unavailable | ORD-3102 | Stock check retries, raises an incident, and recovers after retry | Automated retry test passed. Live Camunda run pending. | Pending live verification | Bruno Pedro | — |
+| F3-c | Same order sent twice | ORD-3103, deduct 2 × P1 twice from 3 in stock | P1 remains at 1 | Local HTTP check returned 201 then 200. Final stock: P1 = 1, P2 = 10. | Pass | Bruno Pedro | Local HTTP responses verified. Screenshot pending. |
+
+T3 cancellation replay with Bruno's worker is pending.
+
 ### Accessibility check
 
 | ID | Form | What was checked | Result | Run by | Evidence |
